@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal School - Alta Especialización Tributaria</title>
+    
+    <!-- Fuentes Jurídicas de Alta Gama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Íconos Profesionales (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =======================================================
+           PALETA JURÍDICA CLÁSICA E INSTITUCIONAL
+           ======================================================= */
+        :root {
+            --navy-blue: #0b1d30;      
+            --navy-light: #16324f;     
+            --gold-leaf: #c5a059;      
+            --gold-hover: #a88544;     
+            --crimson-seal: #8b1c24;   
+            --parchment: #fdfbf7;      
+            --text-dark: #2c3e50;      
+            --text-muted: #637381;     
+            --white: #ffffff;
+            --border-elegant: #e5e0d8; 
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Source Sans Pro', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: var(--parchment); 
+            color: var(--text-dark); 
+            font-family: var(--font-sans); 
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .logo { font-family: var(--font-serif); }
+        html { scroll-behavior: smooth; }
+
+        /* =======================================================
+           NAVBAR INSTITUCIONAL
+           ======================================================= */
+        .navbar {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--gold-leaf);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .logo { 
+            font-size: 26px; font-weight: 700; letter-spacing: 1px; cursor: pointer; color: var(--white); display: flex; align-items: center; gap: 10px;
+        }
+        .logo i { color: var(--gold-leaf); font-size: 22px; }
+        .logo span { color: var(--gold-leaf); font-style: italic;}
+        
+        .nav-links { list-style: none; display: flex; gap: 30px; align-items: center; }
+        .nav-links li a { color: var(--white); text-decoration: none; font-weight: 400; font-size: 14px; transition: color 0.3s; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;}
+        .nav-links li a:hover { color: var(--gold-leaf); }
+        
+        .dropdown { position: relative; display: inline-block; padding: 10px 0;}
+        .dropdown-content {
+            display: none; position: absolute; background-color: var(--white); min-width: 250px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.15); z-index: 101; border-radius: 2px;
+            overflow: hidden; top: 100%; left: 0; border-top: 3px solid var(--gold-leaf);
+        }
+        .dropdown-content a {
+            color: var(--navy-blue) !important; padding: 15px 20px; text-decoration: none;
+            display: block; transition: all 0.3s; font-family: var(--font-sans); text-transform: none !important;
+            font-size: 15px; font-weight: 600 !important; border-bottom: 1px solid #f0f0f0;
+        }
+        .dropdown-content a:last-child { border-bottom: none; }
+        .dropdown-content a:hover { background-color: #f9f9f9; color: var(--gold-hover) !important; padding-left: 25px;}
+        .dropdown:hover .dropdown-content { display: block; }
+        
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .btn-outline, .btn-solid { 
+            padding: 10px 24px; border-radius: 3px; font-weight: 600; cursor: pointer; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; font-family: var(--font-sans); display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-outline { background-color: transparent; color: var(--gold-leaf); border: 1px solid var(--gold-leaf);}
+        .btn-outline:hover { background-color: rgba(197, 160, 89, 0.1); color: var(--white); }
+        .btn-solid { background-color: var(--gold-leaf); color: var(--navy-blue); border: 1px solid var(--gold-leaf); text-decoration: none;}
+        .btn-solid:hover { background-color: var(--gold-hover); border-color: var(--gold-hover); color: var(--white);}
+
+        /* =======================================================
+           HERO SECTION
+           ======================================================= */
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 29, 48, 0.96) 0%, rgba(22, 50, 79, 0.96) 100%), url('https://www.transparenttextures.com/patterns/stardust.png');
+            background-color: var(--navy-blue); padding: 100px 20px; text-align: center; color: var(--white); border-bottom: 1px solid var(--gold-leaf);
+        }
+        .hero h1 { font-size: 50px; margin-bottom: 20px; font-weight: 700; color: var(--gold-leaf); letter-spacing: 0.5px;}
+        .hero p { font-size: 19px; margin-bottom: 40px; font-weight: 300; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.8; color: #d1d8e0;}
+        .hero-actions { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+
+        /* =======================================================
+           SECCIONES COMUNES
+           ======================================================= */
+        section { padding: 90px 20px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title { font-size: 36px; color: var(--navy-blue); font-weight: 700; scroll-margin-top: 100px; position: relative;}
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background-color: var(--gold-leaf); margin: 15px auto 0;}
+        .section-subtitle { color: var(--text-muted); margin-top: 15px; font-size: 17px;}
+
+        /* =======================================================
+           GLOSARIO TRIBUTARIO
+           ======================================================= */
+        .glossary-wrapper { max-width: 1050px; margin: 0 auto; }
+        .search-container { position: relative; max-width: 700px; margin: 0 auto 50px; }
+        .search-icon { position: absolute; left: 25px; top: 50%; transform: translateY(-50%); color: var(--gold-leaf); font-size: 20px; }
+        #glossarySearch { width: 100%; padding: 20px 25px 20px 60px; border: 1px solid var(--border-elegant); border-radius: 50px; font-size: 17px; font-family: var(--font-sans); transition: all 0.3s; background-color: var(--white); box-shadow: 0 4px 20px rgba(0,0,0,0.03); color: var(--navy-blue);}
+        #glossarySearch:focus { border-color: var(--gold-leaf); outline: none; box-shadow: 0 4px 25px rgba(197, 160, 89, 0.15); }
+        
+        .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; }
+        .glossary-card { 
+            background: var(--white); padding: 30px; border-radius: 4px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03); 
+            border: 1px solid var(--border-elegant);
+            border-top: 3px solid var(--navy-blue);
+            transition: transform 0.2s; position: relative;
+        }
+        .glossary-card:hover { transform: translateY(-3px); border-top-color: var(--gold-leaf); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+        .glossary-category {
+            font-size: 11px; background: #f0f4f8; color: var(--navy-light); padding: 4px 10px; 
+            border-radius: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; 
+            display: inline-block; margin-bottom: 12px; border: 1px solid #dce4ec;
+        }
+        .glossary-card h4 { color: var(--navy-blue); font-size: 20px; margin-bottom: 12px;}
+        .glossary-card p { color: var(--text-dark); font-size: 15px; line-height: 1.6; }
+        
+        /* Resto de Estilos... */
+        .cards-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
+        .card { background-color: var(--white); border-radius: 3px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: all 0.3s; text-align: center; border: 1px solid var(--border-elegant); border-top: 4px solid var(--navy-blue); display: flex; flex-direction: column; position: relative; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); border-top-color: var(--gold-leaf);}
+        .card-icon { font-size: 40px; margin-bottom: 20px; color: var(--gold-leaf); }
+        .card h3 { font-size: 22px; margin-bottom: 15px; color: var(--navy-blue); line-height: 1.3;}
+        .card p { font-size: 15px; color: var(--text-muted); flex-grow: 1; margin-bottom: 25px;}
+        .btn-card { padding: 12px 20px; background-color: transparent; color: var(--navy-blue); text-decoration: none; border-radius: 3px; font-weight: 600; font-size: 13px; transition: 0.3s; border: 1px solid var(--border-elegant); text-transform: uppercase; letter-spacing: 0.5px;}
+        .btn-card:hover { background-color: var(--navy-blue); color: var(--white); border-color: var(--navy-blue);}
+
+        .jurisprudence-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .rtf-card { background: var(--white); border: 1px solid var(--border-elegant); border-left: 5px solid var(--crimson-seal); padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-radius: 3px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s; }
+        .rtf-card:hover { transform: scale(1.01); box-shadow: 0 8px 25px rgba(0,0,0,0.06); border-left-color: var(--navy-blue);}
+        .rtf-info { flex: 1; }
+        .rtf-info h4 { color: var(--navy-blue); font-size: 20px; margin-bottom: 12px; line-height: 1.4;}
+        .rtf-tag { font-size: 11px; background: #fdf2f4; color: var(--crimson-seal); padding: 4px 10px; border-radius: 2px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 15px; border: 1px solid #ebccd0; font-family: var(--font-sans);}
+        .rtf-info p { font-size: 15px; color: var(--text-dark); margin-top: 5px; margin-bottom: 20px;}
+        .btn-rtf { align-self: flex-start; padding: 10px 18px; background-color: var(--crimson-seal); color: var(--white); text-decoration: none; border-radius: 3px; font-weight: 600; font-size: 12px; transition: all 0.3s; display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 0.5px;}
+        .btn-rtf:hover { background-color: var(--navy-blue); }
+
+        .calculator-section { background-color: var(--white); max-width: 850px; margin: 0 auto; padding: 50px; border-radius: 3px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); border: 1px solid var(--border-elegant); border-top: 5px solid var(--gold-leaf); }
+        .calc-title { color: var(--navy-blue); margin-bottom: 30px; text-align: center; font-size: 24px;}
+        .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .form-group { display: flex; flex-direction: column; text-align: left; }
+        .form-group label { font-size: 12px; font-weight: 700; margin-bottom: 8px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;}
+        .form-group select, .form-group input { padding: 15px; border: 1px solid #ccc; border-radius: 3px; font-size: 15px; outline: none; background-color: #fafafa; font-family: var(--font-sans); transition: all 0.3s;}
+        .form-group select:focus, .form-group input:focus { border-color: var(--gold-leaf); background-color: var(--white); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.1);}
+        .btn-calc { grid-column: span 2; padding: 18px; background-color: var(--navy-blue); color: var(--white); border: none; border-radius: 3px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 15px; transition: background 0.3s; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-sans);}
+        .btn-calc:hover { background-color: var(--gold-hover); }
+        .result-box { grid-column: span 2; margin-top: 25px; padding: 30px; background-color: #f7f9fc; border-radius: 3px; text-align: center; display: none; border: 1px solid var(--navy-light); border-top: 4px solid var(--crimson-seal);}
+        .result-box h4 { color: var(--text-muted); font-size: 14px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-sans);}
+        .result-box .monto { font-size: 42px; font-weight: 700; color: var(--crimson-seal); margin-bottom: 10px; font-family: var(--font-serif);}
+        .result-box .legal-base { font-size: 14px; color: var(--text-dark); margin-top: 15px; padding-top: 15px; border-top: 1px dashed #ccc;}
+
+        /* =======================================================
+           MODALES GENERALES Y ESTILOS PARA FORMULARIOS
+           ======================================================= */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 29, 48, 0.95); z-index: 1000; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--parchment); width: 90%; max-width: 750px; border-radius: 3px;
+            padding: 50px; position: relative; box-shadow: 0 15px 50px rgba(0,0,0,0.5); 
+            text-align: center; border-top: 8px solid var(--gold-leaf); max-height: 90vh; overflow-y: auto;
+        }
+        .close-btn { position: absolute; top: 20px; right: 25px; font-size: 32px; cursor: pointer; color: var(--text-muted); font-weight: 300;}
+        .close-btn:hover { color: var(--crimson-seal); }
+
+        .auth-title { font-family: var(--font-serif); font-size: 32px; color: var(--navy-blue); margin-bottom: 10px; }
+        .auth-subtitle { font-size: 16px; color: var(--text-muted); margin-bottom: 30px; }
+        .auth-form { display: flex; flex-direction: column; gap: 20px; text-align: left; }
+        .btn-auth { 
+            padding: 16px; background-color: var(--navy-blue); color: var(--white); 
+            border: none; border-radius: 3px; font-size: 15px; font-weight: 600; 
+            cursor: pointer; transition: all 0.3s; text-transform: uppercase; 
+            letter-spacing: 1px; font-family: var(--font-sans); margin-top: 10px;
+        }
+        .btn-auth:hover { background-color: var(--gold-hover); }
+        .btn-auth.gold { background-color: var(--gold-leaf); color: var(--navy-blue); }
+        .btn-auth.gold:hover { background-color: var(--navy-blue); color: var(--white); }
+
+        .menu-title { color: var(--navy-blue); font-size: 28px; font-family: var(--font-serif); margin-bottom: 30px;}
+        .levels-container { display: flex; flex-direction: column; gap: 20px; max-width: 400px; margin: 0 auto; }
+        .btn-level {
+            padding: 18px 25px; border-radius: 4px; font-size: 16px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; font-family: var(--font-sans);
+            text-transform: uppercase; letter-spacing: 1px; background-color: var(--white); 
+            color: var(--navy-blue); border: 2px solid var(--navy-light); display: flex; 
+            align-items: center; justify-content: center; gap: 15px;
+        }
+        .btn-level:hover { background-color: var(--navy-light); color: var(--white); border-color: var(--navy-light); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1);}
+        .btn-level.advanced { border-color: var(--gold-leaf); color: var(--gold-hover); }
+        .btn-level.advanced:hover { background-color: var(--gold-leaf); color: var(--white); }
+
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid var(--border-elegant); padding-bottom: 20px;}
+        .quiz-title { color: var(--navy-blue); font-size: 22px; font-family: var(--font-serif);}
+        .quiz-score { background: transparent; color: var(--navy-blue); border: 1px solid var(--navy-blue); padding: 6px 18px; border-radius: 20px; font-weight: 600; font-size: 14px; text-transform: uppercase;}
+        
+        .quiz-question { font-size: 20px; font-weight: 600; color: var(--text-dark); margin-bottom: 30px; min-height: 60px; font-family: var(--font-serif); line-height: 1.4;}
+        .quiz-options { display: flex; flex-direction: column; gap: 15px; }
+        .quiz-option { width: 100%; padding: 18px 20px; background: var(--white); border: 1px solid var(--border-elegant); border-radius: 3px; cursor: pointer; transition: all 0.2s; font-size: 16px; text-align: left; font-weight: 600; color: var(--text-dark); font-family: var(--font-sans); box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .quiz-option:hover:not(:disabled) { border-color: var(--gold-leaf); background: #fdfcf9; transform: translateX(5px);}
+        .quiz-option.correct { background: #eef7f0 !important; border-color: #2e7d32 !important; color: #1b5e20 !important; }
+        .quiz-option.incorrect { background: #faeaec !important; border-color: #c62828 !important; color: #b71c1c !important; }
+        .quiz-option:disabled { cursor: not-allowed; }
+
+        .quiz-results h2 { color: var(--navy-blue); font-size: 32px; margin-bottom: 20px;}
+        .quiz-results .final-score { font-size: 56px; font-weight: 700; color: var(--gold-leaf); margin-bottom: 15px; font-family: var(--font-serif);}
+        .quiz-results p { font-size: 18px; color: var(--text-dark); margin-bottom: 30px;}
+        
+        .rank-expert { background: rgba(197, 160, 89, 0.1); border: 2px solid var(--gold-leaf); color: var(--navy-blue); padding: 25px; border-radius: 4px; font-family: var(--font-serif); font-size: 18px; margin: 20px auto 30px; box-shadow: 0 4px 15px rgba(197, 160, 89, 0.2); max-width: 500px; }
+        .rank-expert strong { color: var(--gold-hover); font-size: 26px; display: block; margin-top: 10px; font-weight: 700;}
+
+        footer { text-align: center; padding: 50px 20px; background-color: var(--navy-blue); color: var(--white); font-size: 14px; border-top: 3px solid var(--gold-leaf);}
+        
+        @media (max-width: 768px) {
+            .jurisprudence-container, .calc-grid { grid-template-columns: 1fr; }
+            .btn-calc, .result-box, .form-group[style] { grid-column: 1 !important; }
+            .navbar { flex-direction: column; gap: 15px; padding: 15px;}
+            .nav-links { flex-direction: column; gap: 10px;}
+            .dropdown-content { position: relative; box-shadow: none; min-width: 100%; border: none; background: transparent;}
+            .dropdown-content a { color: var(--white) !important;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR INSTITUCIONAL -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-balance-scale"></i> Legal<span>School</span></div>
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a>Módulos <i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 5px;"></i></a>
+                <div class="dropdown-content">
+                    <a href="#marco-legal">Marco Legal</a>
+                    <a href="#jurisprudencia">Base Jurisprudencial</a>
+                </div>
+            </li>
+            <li><a href="#herramientas">Calculadora SUNAT</a></li>
+            <li><a href="#glosario">Glosario Tributario</a></li>
+        </ul>
+        <div class="nav-actions">
+            <!-- BOTONES ACTIVADORES DE MODALES -->
+            <button class="btn-outline" onclick="openLoginModal()">Iniciar Sesión</button>
+            <button class="btn-solid" onclick="openRegisterModal()">Matricularse</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Instituto de Excelencia Tributaria</h1>
+        <p>Una plataforma de alta rigurosidad jurídica. Domine la normatividad peruana a través de casos prácticos, analice los Acuerdos de Sala Plena del Tribunal Fiscal y evalúe su conocimiento normativo.</p>
+        
+        <div class="hero-actions">
+            <a onclick="openQuizModal()" class="btn-solid" style="font-size: 15px; padding: 15px 35px; cursor: pointer;"><i class="fas fa-gavel"></i> Iniciar Evaluaciones (Quests)</a>
+            <a href="#glosario" class="btn-outline" style="font-size: 15px; padding: 15px 35px; text-decoration: none;"><i class="fas fa-book-open"></i> Ver Glosario</a>
+        </div>
+    </section>
+
+    <!-- ESTRUCTURA CURRICULAR -->
+    <section id="cursos">
+        <div class="section-header">
+            <h2 class="section-title">Estructura Curricular</h2>
+            <p class="section-subtitle">Programa académico basado en el ordenamiento jurídico nacional.</p>
+        </div>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-book"></i></div>
+                <h3>Código Tributario (Libro I y II)</h3>
+                <p>Estudio dogmático de la obligación tributaria, domicilio fiscal, deudores y facultades discrecionales de Fiscalización de la SUNAT.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-landmark"></i></div>
+                <h3>Procedimientos Administrativos</h3>
+                <p>Impugnación de valores: Procedimiento Contencioso Tributario (Reclamación ante SUNAT y Apelación ante el Tribunal Fiscal).</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-file-contract"></i></div>
+                <h3>Impuesto a la Renta e IGV</h3>
+                <p>Determinación y cálculo de Renta Empresarial (Tercera Categoría), Renta de Personas Naturales y liquidación técnica del IGV.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GLOSARIO TRIBUTARIO -->
+    <section id="glosario" style="background-color: var(--white);">
+        <div class="section-header">
+            <h2 class="section-title">Glosario Tributario Integral</h2>
+            <p class="section-subtitle">Diccionario organizado con 50 conceptos clave en la práctica fiscal y jurídica peruana.</p>
+        </div>
+        
+        <div class="glossary-wrapper">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="glossarySearch" placeholder="Busca un concepto (Ej. Devengado, Causalidad, UIT)...">
+            </div>
+            <div class="glossary-grid" id="glossaryGrid"></div>
+        </div>
+    </section>
+
+    <!-- MARCO LEGAL -->
+    <section id="marco-legal">
+        <div class="section-header">
+            <h2 class="section-title">Marco Legal</h2>
+            <p class="section-subtitle">Legislación oficial que rige el sistema fiscal peruano.</p>
+        </div>
+        <div class="cards-container" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-balance-scale-right"></i></div>
+                <h3>TUO del Código Tributario</h3>
+                <p>Norma eje: principios generales, procedimientos, infracciones y sanciones.</p>
+                <a href="https://www.sunat.gob.pe/legislacion/codigo/" target="_blank" class="btn-card">Consultar Norma</a>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Ley del Impuesto a la Renta</h3>
+                <p>Regula ingresos provenientes del capital, del trabajo y su aplicación conjunta.</p>
+                <a href="https://www.sunat.gob.pe/legislacion/renta/ley/index.html" target="_blank" class="btn-card">Consultar Norma</a>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+                <h3>Ley del IGV e ISC</h3>
+                <p>Normativa aplicada al Impuesto General a las Ventas y Selectivo al Consumo.</p>
+                <a href="https://www.sunat.gob.pe/legislacion/igv/ley/index.html" target="_blank" class="btn-card">Consultar Norma</a>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-folder-open"></i></div>
+                <h3>Ley del Procedimiento Adm. General</h3>
+                <p>Estructura supletoria para actos administrativos y procedimientos (Ley 27444).</p>
+                <a href="https://lpderecho.pe/ley-procedimiento-administrativo-27444/" target="_blank" class="btn-card">Consultar Norma</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- JURISPRUDENCIA (MODIFICADA: IPNJ y Actualización Links) -->
+    <section id="jurisprudencia" style="background-color: var(--white);">
+        <div class="section-header">
+            <h2 class="section-title">Base Jurisprudencial</h2>
+            <p class="section-subtitle">Precedentes vinculantes de Sala Plena. Repositorio Oficial del Estado.</p>
+        </div>
+        <div class="jurisprudence-container">
+            <div class="rtf-card"><span class="rtf-tag"><i class="fas fa-bookmark"></i> EXP. 2019 / RTF-08679-3</span><div class="rtf-info"><h4>Compensación del saldo a favor de Renta.</h4><p>Procedencia de la compensación a pedido de parte con otras deudas y plazos de prescripción de la acción administrativa.</p></div><a href="https://www.mef.gob.pe/contenidos/tribu_fisc/jurisprude/acuer_sala/2019/resolucion/2019_3_08679.pdf" target="_blank" class="btn-rtf">Ver Sentencia PDF</a></div>
+            
+            <div class="rtf-card"><span class="rtf-tag"><i class="fas fa-bookmark"></i> EXP. 2021 / RTF-03885-8</span><div class="rtf-info"><h4>Compensación del ITAN.</h4><p>Procedencia de la compensación a pedido de parte del saldo del Impuesto Temporal a los Activos Netos (ITAN).</p></div><a href="https://www.mef.gob.pe/contenidos/tribu_fisc/jurisprude/acuer_sala/2021/resolucion/2021_8_03885.pdf" target="_blank" class="btn-rtf">Ver Sentencia PDF</a></div>
+            
+            <div class="rtf-card"><span class="rtf-tag"><i class="fas fa-bookmark"></i> EXP. 2021 / RTF-02398-11</span><div class="rtf-info"><h4>Fiscalización Definitiva.</h4><p>Reglas jurisdiccionales sobre el inicio del cómputo del plazo de un (1) año aplicable a los Procedimientos de Fiscalización.</p></div><a href="https://www.mef.gob.pe/contenidos/tribu_fisc/jurisprude/acuer_sala/2021/resolucion/2021_11_02398.pdf" target="_blank" class="btn-rtf">Ver Sentencia PDF</a></div>
+            
+            <!-- NUEVA TARJETA: IPNJ (Reemplazando a la antigua de 2022) -->
+            <div class="rtf-card">
+                <span class="rtf-tag"><i class="fas fa-bookmark"></i> PUBLICACIÓN IAT - 2025</span>
+                <div class="rtf-info">
+                    <h4>INCREMENTO PATRIMONIAL NO JUSTIFICADO.</h4>
+                    <p>Es una publicación producida por el Instituto Aduanero y Tributario – IAT de la Superintendencia Nacional de Aduanas y de Administración Tributaria - SUNAT. Primera edición digital: enero 2025.</p>
+                </div>
+                <a href="https://repositorio.sunat.gob.pe/server/api/core/bitstreams/3af432d5-5ffe-4313-8e90-4ba8188058e1/content" target="_blank" class="btn-rtf">Ver Documento PDF</a>
+            </div>
+
+            <!-- TARJETA ACTUALIZADA (Declaración Rectificatoria) -->
+            <div class="rtf-card">
+                <span class="rtf-tag"><i class="fas fa-bookmark"></i> EXP. 2023 / RTF-00358-1</span>
+                <div class="rtf-info">
+                    <h4>Declaración Rectificatoria.</h4>
+                    <p>Presentación de rectificatoria y la aplicación de la Tasa Adicional por disposición indirecta de renta.</p>
+                </div>
+                <a href="https://www.mef.gob.pe/contenidos/tribu_fisc/jurisprude/acuer_sala/2022/resolucion/2023_1_00358.pdf" target="_blank" class="btn-rtf">Ver Sentencia PDF</a>
+            </div>
+            
+            <div class="rtf-card"><span class="rtf-tag"><i class="fas fa-bookmark"></i> EXP. 2023 / RTF-10346-9</span><div class="rtf-info"><h4>Formatos Digitales Requeridos.</h4><p>Configuración de infracción por no proporcionar base de datos en formato normado.</p></div><a href="https://www.mef.gob.pe/contenidos/tribu_fisc/jurisprude/acuer_sala/2023/resolucion/2023_9_10346.pdf" target="_blank" class="btn-rtf">Ver Sentencia PDF</a></div>
+            
+            <div class="rtf-card"><span class="rtf-tag"><i class="fas fa-bookmark"></i> EXP. 2024 / RTF-03442-1</span><div class="rtf-info"><h4>Pagos Indebidos.</h4><p>Criterios de verificación de Pagos en Exceso frente a SUNAT y efectos de rectificatorias.</p></div><a href="https://www.mef.gob.pe/contenidos/tribu_fisc/jurisprude/acuer_sala/2024/resolucion/2024_1_03442.pdf" target="_blank" class="btn-rtf">Ver Sentencia PDF</a></div>
+            
+            <div class="rtf-card"><span class="rtf-tag"><i class="fas fa-bookmark"></i> EXP. 2015 / RTF-11116-4</span><div class="rtf-info"><h4>Diferencia de Cambio.</h4><p>Tratamiento contable en la determinación de base para pagos a cuenta del Impuesto a la Renta.</p></div><a href="https://www.mef.gob.pe/contenidos/tribu_fisc/jurisprude/acuer_sala/2015/resolucion/2015_4_11116.pdf" target="_blank" class="btn-rtf">Ver Sentencia PDF</a></div>
+            
+            <div class="rtf-card"><span class="rtf-tag"><i class="fas fa-bookmark"></i> EXP. 2016 / RTF-08678-2</span><div class="rtf-info"><h4>Mermas y Desmedros.</h4><p>Acreditación exigida para su deducción formal en el Impuesto a la Renta empresarial.</p></div><a href="https://www.mef.gob.pe/contenidos/tribu_fisc/jurisprude/acuer_sala/2016/resolucion/2016_2_08678.pdf" target="_blank" class="btn-rtf">Ver Sentencia PDF</a></div>
+            
+            <!-- RTF-08253-8 (Principio de Causalidad) fue eliminada según lo solicitado -->
+        </div>
+    </section>
+
+    <!-- CALCULADORA TRIBUTARIA -->
+    <section id="herramientas">
+        <div class="section-header">
+            <h2 class="section-title">Laboratorio Tributario</h2>
+            <p class="section-subtitle">Simulador paramétrico del Régimen de Gradualidad (R.S. 063-2007/SUNAT).</p>
+        </div>
+        <div class="calculator-section">
+            <h3 class="calc-title"><i class="fas fa-file-invoice-dollar"></i> Liquidación de Multa (Art. 176 Num. 1)</h3>
+            <div class="calc-grid">
+                <div class="form-group">
+                    <label>Valor de la UIT (S/)</label>
+                    <input type="number" id="uit" value="5150">
+                </div>
+                <div class="form-group">
+                    <label>Régimen del Contribuyente</label>
+                    <select id="regimen">
+                        <option value="general">Régimen General / MYPE (Multa: 1 UIT)</option>
+                        <option value="especial">Régimen Especial - RER (Multa: 50% UIT)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Condición de Subsanación Aplicable</label>
+                    <select id="subsanacion">
+                        <option value="voluntaria_pago">Voluntaria (Sin Notificación) + Pago Inmediato de Multa</option>
+                        <option value="voluntaria_sin_pago">Voluntaria (Sin Notificación) + Declaración sin Pago</option>
+                        <option value="inducida_pago">Inducida (Notificada por SUNAT) + Subsanación en Plazo</option>
+                    </select>
+                </div>
+                <button class="btn-calc" onclick="calcularMulta()">Ejecutar Liquidación</button>
+                <div class="result-box" id="resultadoCaja">
+                    <h4>Obligación Tributaria Determinada</h4>
+                    <div class="monto" id="montoFinal">S/ 0.00</div>
+                    <div class="legal-base" id="detalleDescuento">A la espera de variables...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>LEGAL SCHOOL &copy; 2026</strong></p>
+        <p style="margin-top: 5px; opacity: 0.7;">Institución de Alta Especialización en Derecho Tributario y Corporativo.</p>
+    </footer>
+
+    <!-- ============================================== -->
+    <!-- MODAL 1: INICIAR SESIÓN                        -->
+    <!-- ============================================== -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <h2 class="auth-title">Iniciar Sesión</h2>
+            <p class="auth-subtitle">Acceda a su portal académico.</p>
+            
+            <form class="auth-form" onsubmit="event.preventDefault(); alert('El portal de alumnos se encuentra en mantenimiento programado. Intente más tarde.');">
+                <div class="form-group">
+                    <label>Correo Electrónico Institucional</label>
+                    <input type="email" required placeholder="correo@legalschool.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-auth"><i class="fas fa-sign-in-alt"></i> Ingresar al Portal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MODAL 2: MATRICULARSE (WEB3FORMS)              -->
+    <!-- ============================================== -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-content" style="max-width: 550px;">
+            <span class="close-btn" onclick="closeRegisterModal()">&times;</span>
+            <h2 class="auth-title">Solicitud de Matrícula</h2>
+            <p class="auth-subtitle">Inicie su proceso de alta especialización llenando el siguiente formulario.</p>
+            
+            <form action="https://api.web3forms.com/submit" method="POST" class="auth-form">
+                <input type="hidden" name="access_key" value="97223833-4b60-4b07-b4a2-58b5a4c92e40">
+                <input type="hidden" name="subject" value="Nueva Solicitud de Matrícula - Legal School">
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                
+                <div class="form-group">
+                    <label>Nombre y Apellidos</label>
+                    <input type="text" name="Nombre" required placeholder="Ej. Dr. Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" name="Email" required placeholder="correo@estudio.com">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono / Celular</label>
+                    <input type="tel" name="Telefono" required placeholder="+51 987 654 321">
+                </div>
+                <div class="form-group">
+                    <label>Programa de Interés</label>
+                    <select name="Programa" required>
+                        <option value="" disabled selected>Seleccione un módulo...</option>
+                        <option value="Codigo Tributario">Módulo 1: Código Tributario (Libro I y II)</option>
+                        <option value="Procedimientos">Módulo 2: Procedimientos Administrativos</option>
+                        <option value="Impuestos Renta IGV">Módulo 3: Impuesto a la Renta e IGV</option>
+                        <option value="Especializacion Completa">Programa Completo de Alta Especialización</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-auth gold"><i class="fas fa-paper-plane"></i> Enviar Solicitud Oficial</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MODAL 3: QUESTS (MENÚ DE EXÁMENES)             -->
+    <!-- ============================================== -->
+    <div class="modal-overlay" id="quizModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeQuizModal()">&times;</span>
+            <div id="quizMenuContainer">
+                <h2 class="menu-title"><i class="fas fa-gavel"></i> Evaluaciones Colegiadas</h2>
+                <div class="levels-container">
+                    <button class="btn-level" onclick="startLevel(1)"><i class="fas fa-book"></i> Examen 1: Novicio</button>
+                    <button class="btn-level" onclick="startLevel(2)"><i class="fas fa-file-signature"></i> Examen 2: Estudiante</button>
+                    <button class="btn-level advanced" onclick="startLevel(3)"><i class="fas fa-balance-scale"></i> Examen 3: Profesional</button>
+                </div>
+            </div>
+            <div id="quizContainer" style="display: none;">
+                <div class="quiz-header">
+                    <div class="quiz-title" id="quizTitleLabel">Nivel Seleccionado</div>
+                    <div class="quiz-score" id="scoreDisplay">Calificación: 00/20</div>
+                </div>
+                <div class="quiz-question" id="questionText">Cargando expediente...</div>
+                <div class="quiz-options" id="optionsContainer"></div>
+            </div>
+            <div class="quiz-results" id="resultsContainer" style="display: none;">
+                <h2>Dictamen de Evaluación</h2>
+                <div class="final-score" id="finalScoreText">0/20</div>
+                <div id="feedbackMessage">Procesando dictamen normativo...</div>
+                <button class="btn-solid" onclick="showMenu()" style="font-size: 15px; padding: 12px 30px; margin-top: 10px;"><i class="fas fa-arrow-left"></i> Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LÓGICA CENTRAL -->
+    <script>
+        /* ---------------------------------------------------------
+           0. CONTROLADORES DE MODALES
+           --------------------------------------------------------- */
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const quizModal = document.getElementById('quizModal');
+
+        function openLoginModal() { loginModal.style.display = 'flex'; }
+        function closeLoginModal() { loginModal.style.display = 'none'; }
+        function openRegisterModal() { registerModal.style.display = 'flex'; }
+        function closeRegisterModal() { registerModal.style.display = 'none'; }
+        function openQuizModal() { quizModal.style.display = 'flex'; showMenu(); }
+        function closeQuizModal() { quizModal.style.display = 'none'; }
+
+        window.onclick = function(event) { 
+            if (event.target === loginModal) closeLoginModal();
+            if (event.target === registerModal) closeRegisterModal();
+            if (event.target === quizModal) closeQuizModal(); 
+        }
+
+        /* ---------------------------------------------------------
+           1. CALCULADORA TRIBUTARIA
+           --------------------------------------------------------- */
+        function calcularMulta() {
+            const uit = parseFloat(document.getElementById('uit').value);
+            const regimen = document.getElementById('regimen').value;
+            const subsanacion = document.getElementById('subsanacion').value;
+
+            let multaBase = (regimen === 'general') ? uit : (uit * 0.5);
+            let porcentajeDescuento = 0;
+
+            if (subsanacion === 'voluntaria_pago') porcentajeDescuento = 0.90; 
+            else if (subsanacion === 'voluntaria_sin_pago') porcentajeDescuento = 0.80; 
+            else if (subsanacion === 'inducida_pago') porcentajeDescuento = 0.60; 
+
+            let montoDescuento = multaBase * porcentajeDescuento;
+            let totalAPagar = multaBase - montoDescuento;
+
+            document.getElementById('montoFinal').innerText = `S/ ${totalAPagar.toFixed(2)}`;
+            document.getElementById('detalleDescuento').innerHTML = `
+                Régimen Aplicado: Reducción al <strong>${porcentajeDescuento*100}%</strong>. <br> 
+                Multa Base Inicial: S/ ${multaBase.toFixed(2)}
+            `;
+            
+            const caja = document.getElementById('resultadoCaja');
+            caja.style.display = 'block';
+            caja.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 300 });
+        }
+
+        /* ---------------------------------------------------------
+           2. GLOSARIO TRIBUTARIO
+           --------------------------------------------------------- */
+        const glossaryData = [
+            { title: "Acreedor Tributario", category: "Sujetos", def: "Entidad a favor de la cual debe realizarse la prestación tributaria (Gobierno Central, Regional, Local o entidades de derecho público)." },
+            { title: "Acto Administrativo", category: "Documentos", def: "Declaración de la Administración Tributaria que produce efectos jurídicos sobre los intereses o derechos de los contribuyentes en una situación concreta." },
+            { title: "Agente de Percepción", category: "Sujetos", def: "Sujeto designado por ley para cobrar un monto adicional al precio de venta, el cual servirá como pago a cuenta del IGV del cliente." },
+            { title: "Agente de Retención", category: "Sujetos", def: "Sujeto obligado por ley a retener una parte del pago que realiza a un tercero, para entregarlo directamente a la SUNAT." },
+            { title: "Alícuota", category: "Conceptos Generales", def: "Porcentaje o tasa legal que se aplica sobre la base imponible para determinar el monto del tributo a pagar." },
+            { title: "Apelación", category: "Procedimientos", def: "Recurso administrativo de segunda instancia que se interpone contra lo resuelto por la SUNAT y que es elevado para ser decidido por el Tribunal Fiscal." },
+            { title: "Arbitrios", category: "Tributos", def: "Tasas municipales que se pagan por la prestación o mantenimiento de un servicio público (limpieza, parques, serenazgo)." },
+            { title: "Base Cierta", category: "Procedimientos", def: "Método de determinación tributaria donde la SUNAT utiliza elementos y documentos directos que permiten conocer con exactitud el hecho generador y la cuantía del tributo." },
+            { title: "Base Imponible", category: "Conceptos Generales", def: "Valor numérico, magnitud o monto sobre el cual se aplica la alícuota o tasa para calcular el impuesto." },
+            { title: "Base Presunta", category: "Procedimientos", def: "Método de determinación que usa la SUNAT cuando, ante la falta de información fehaciente, calcula la deuda basándose en indicios, hechos y circunstancias." },
+            { title: "Capacidad Contributiva", category: "Principios", def: "Principio que establece que los tributos deben gravar a los ciudadanos en proporción a su aptitud económica y riqueza real." },
+            { title: "Causalidad (Principio de)", category: "Principios", def: "Regla de la Ley del Impuesto a la Renta que exige que todo gasto deducible esté estrictamente vinculado a la generación de ingresos gravados o al mantenimiento de su fuente productora." },
+            { title: "Cobranza Coactiva", category: "Procedimientos", def: "Procedimiento administrativo mediante el cual el Ejecutor Coactivo de la SUNAT exige forzosamente el pago de una deuda exigible, pudiendo aplicar embargos." },
+            { title: "Código Tributario", category: "Normativa", def: "Norma legal matriz que establece los principios generales, instituciones, procedimientos y sanciones del sistema tributario peruano." },
+            { title: "Compensación Tributaria", category: "Procedimientos", def: "Medio de extinción de la obligación tributaria en el cual el contribuyente cruza una deuda exigible con un crédito o saldo a su favor." },
+            { title: "Comprobante de Pago", category: "Documentos", def: "Documento autorizado por la SUNAT (factura, boleta, ticket) que acredita la transferencia de bienes, entrega en uso o prestación de servicios." },
+            { title: "Condonación", category: "Conceptos Generales", def: "Perdón legal de una deuda tributaria (tributos, intereses o multas) que únicamente puede ser otorgado mediante una Ley expresa." },
+            { title: "Contribución", category: "Tributos", def: "Tributo cuya obligación tiene como hecho generador beneficios derivados de la realización de obras públicas o actividades estatales (Ej. ESSALUD, SENCICO)." },
+            { title: "Contribuyente", category: "Sujetos", def: "Sujeto (persona natural o jurídica) que realiza el hecho imponible previsto en la ley y, por tanto, es el obligado principal del pago del tributo." },
+            { title: "Crédito Fiscal", category: "Conceptos Generales", def: "Monto del IGV consignado separadamente en el comprobante de pago de compras, que el contribuyente puede deducir del impuesto bruto de sus ventas." },
+            { title: "Declaración Jurada", category: "Documentos", def: "Documento (físico o virtual) mediante el cual el contribuyente informa a la SUNAT sobre sus operaciones, determinando su propia obligación tributaria." },
+            { title: "Defraudación Tributaria", category: "Delitos y Sanciones", def: "Delito penal configurado cuando el contribuyente, mediante engaño, astucia o ardid, deja de pagar en todo o en parte los tributos al Estado." },
+            { title: "Deuda Exigible", category: "Conceptos Generales", def: "Aquella deuda tributaria que ya no admite discusión administrativa regular y cuyo pago puede ser requerido mediante Cobranza Coactiva." },
+            { title: "Deuda Tributaria", category: "Conceptos Generales", def: "Suma total adeudada al Estado, conformada por el tributo omitido, los intereses moratorios y las multas." },
+            { title: "Deudor Tributario", category: "Sujetos", def: "Persona natural o jurídica obligada al cumplimiento de la prestación tributaria, ya sea en calidad de contribuyente o de responsable solidario." },
+            { title: "Devengado (Principio de)", category: "Principios", def: "Criterio contable y tributario por el cual los ingresos y gastos se reconocen en el ejercicio en que nacen (cuando ocurren los hechos), sin importar si han sido cobrados o pagados." },
+            { title: "Domicilio Fiscal", category: "Conceptos Generales", def: "Lugar fijado por el contribuyente dentro del territorio nacional para todo efecto tributario, donde la SUNAT realizará válidamente sus notificaciones." },
+            { title: "Elusión Tributaria", category: "Delitos y Sanciones", def: "Acto mediante el cual el contribuyente evita el nacimiento de la obligación tributaria utilizando vacíos legales o figuras jurídicas atípicas, sin cometer un delito abierto." },
+            { title: "Evasión Tributaria", category: "Delitos y Sanciones", def: "Acción ilícita e intencional por la cual se ocultan ingresos o se simulan gastos para pagar menos tributos de los que legalmente corresponden." },
+            { title: "Exoneración Tributaria", category: "Beneficios", def: "Beneficio legal y temporal mediante el cual una operación que sí se encuentra dentro del ámbito de aplicación del impuesto, es relevada de su pago." },
+            { title: "Facultad de Fiscalización", category: "Procedimientos", def: "Poder discrecional de la SUNAT para investigar, inspeccionar y controlar el correcto cumplimiento de las obligaciones tributarias de los ciudadanos." },
+            { title: "Fehaciencia", category: "Conceptos Generales", def: "Exigencia de la SUNAT y del Tribunal Fiscal de demostrar con pruebas adicionales y consistentes (no solo la factura) que una operación fue real y efectiva." },
+            { title: "Fraccionamiento Tributario", category: "Beneficios", def: "Beneficio otorgado por la SUNAT que permite al deudor pagar su deuda tributaria en cuotas mensuales, previa evaluación de requisitos." },
+            { title: "Hecho Imponible", category: "Conceptos Generales", def: "Situación o evento económico descrito en la ley que, al ocurrir en la realidad, hace nacer automáticamente la obligación tributaria." },
+            { title: "Impuesto", category: "Tributos", def: "Tributo cuyo pago no origina una contraprestación directa ni un servicio individualizado por parte del Estado a favor del contribuyente." },
+            { title: "Impuesto a la Renta (IR)", category: "Tributos", def: "Tributo directo que grava las ganancias o ingresos que provienen del capital, del trabajo o de la aplicación conjunta de ambos factores." },
+            { title: "Impuesto General a las Ventas (IGV)", category: "Tributos", def: "Impuesto indirecto y plurifásico que grava el valor agregado en cada etapa de la cadena de producción y comercialización en el país." },
+            { title: "Inafectación", category: "Beneficios", def: "Situación en la cual un hecho económico, sujeto o bien se encuentra fuera del ámbito de aplicación de un tributo desde su origen." },
+            { title: "Infracción Tributaria", category: "Delitos y Sanciones", def: "Toda acción u omisión que importe la violación de normas tributarias, tipificada de manera objetiva en el Código Tributario y sancionable por la SUNAT." },
+            { title: "Jurisprudencia de Observancia Obligatoria", category: "Normativa", def: "Resoluciones emitidas por la Sala Plena del Tribunal Fiscal que establecen criterios de interpretación vinculantes tanto para la SUNAT como para los contribuyentes." },
+            { title: "Multa", category: "Delitos y Sanciones", def: "Sanción de carácter pecuniario (en dinero) impuesta por la SUNAT al contribuyente por haber cometido una infracción tributaria." },
+            { title: "Orden de Pago", category: "Documentos", def: "Acto mediante el cual la SUNAT exige al deudor la cancelación inmediata de una deuda autoliquidada por él mismo en su declaración jurada." },
+            { title: "Pago Indebido o en Exceso", category: "Conceptos Generales", def: "Monto abonado por el contribuyente a la SUNAT que supera la obligación real, generando el derecho a solicitar su devolución o compensación." },
+            { title: "Prescripción Tributaria", category: "Procedimientos", def: "Institución jurídica mediante la cual la SUNAT pierde la facultad para determinar la deuda, exigir su pago o aplicar sanciones, debido al transcurso del tiempo estipulado por ley (usualmente 4 años)." },
+            { title: "Reclamación", category: "Procedimientos", def: "Recurso impugnativo de primera instancia que el deudor tributario presenta ante la propia SUNAT cuando no está de acuerdo con un valor emitido (Ej. Resolución de Determinación)." },
+            { title: "Reparo Tributario", category: "Procedimientos", def: "Observación formulada por el auditor de la SUNAT durante un proceso de fiscalización al detectar gastos no deducibles o ingresos omitidos." },
+            { title: "Resolución de Determinación", category: "Documentos", def: "Acto administrativo por el cual la SUNAT comunica al contribuyente el resultado de una fiscalización, estableciendo la existencia de una deuda o confirmando la declaración." },
+            { title: "Responsable Solidario", category: "Sujetos", def: "Sujeto que, sin ser el generador del impuesto (contribuyente), es obligado por ley a cumplir con el pago de la deuda tributaria de este (Ej. Gerentes Generales por dolo o negligencia)." },
+            { title: "Tasa", category: "Tributos", def: "Tributo que se paga como contraprestación por un servicio público individualizado brindado por el Estado (se divide en arbitrios, derechos y licencias)." },
+            { title: "Unidad Impositiva Tributaria (UIT)", category: "Conceptos Generales", def: "Valor de referencia determinado anualmente por el Estado para establecer bases imponibles, límites de deducciones, tramos de impuestos y cálculo de multas." }
+        ];
+
+        const glossaryGrid = document.getElementById('glossaryGrid');
+        const glossarySearch = document.getElementById('glossarySearch');
+
+        function renderGlossary(searchTerm = "") {
+            if(!glossaryData || glossaryData.length === 0) return; 
+            
+            glossaryGrid.innerHTML = ""; 
+            const filteredData = glossaryData.filter(item => {
+                const lowerSearch = searchTerm.toLowerCase();
+                return item.title.toLowerCase().includes(lowerSearch) || 
+                       item.def.toLowerCase().includes(lowerSearch) ||
+                       item.category.toLowerCase().includes(lowerSearch);
+            });
+
+            if (filteredData.length === 0) {
+                glossaryGrid.innerHTML = `<div class="glossary-empty"><i class="fas fa-balance-scale-left"></i><p>No se encontraron resultados jurídicos para la búsqueda indicada.</p></div>`;
+                return;
+            }
+
+            filteredData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'glossary-card';
+                let displayTitle = item.title;
+                let displayDef = item.def;
+
+                if (searchTerm.trim() !== "") {
+                    const regex = new RegExp(`(${searchTerm})`, "gi");
+                    const markTag = `<span style="background-color: var(--gold-leaf); color: var(--white); font-weight: 600; padding: 0 2px;">$1</span>`;
+                    displayTitle = item.title.replace(regex, markTag);
+                    displayDef = item.def.replace(regex, markTag);
+                }
+
+                card.innerHTML = `<span class="glossary-category"><i class="fas fa-tag"></i> ${item.category}</span><h4>${displayTitle}</h4><p>${displayDef}</p>`;
+                glossaryGrid.appendChild(card);
+            });
+        }
+        
+        if(glossarySearch) {
+            glossarySearch.addEventListener('input', (e) => renderGlossary(e.target.value));
+            renderGlossary();
+        }
+
+        /* ---------------------------------------------------------
+           3. MÓDULO DE EXÁMENES (QUESTS REESTRUCTURADO)
+           --------------------------------------------------------- */
+        const questionsL1 = [
+            { q: "1. ¿Qué entidad administra los tributos internos en el Perú?", options: ["Ministerio de Economía y Finanzas", "Tribunal Fiscal", "SUNAT", "Banco de la Nación"], answer: 2 },
+            { q: "2. ¿Cuál es la tasa general actual del IGV, incluyendo el Impuesto de Promoción Municipal?", options: ["16%", "18%", "19%", "15%"], answer: 1 },
+            { q: "3. El Impuesto a la Renta de Cuarta Categoría grava los ingresos generados por:", options: ["Alquiler de inmuebles", "Trabajo independiente", "Trabajo dependiente", "Actividad empresarial"], answer: 1 },
+            { q: "4. ¿A qué categoría de Renta pertenecen exclusivamente los ingresos por arrendamiento de predios?", options: ["Primera Categoría", "Segunda Categoría", "Tercera Categoría", "Cuarta Categoría"], answer: 0 },
+            { q: "5. En el marco normativo peruano, ¿qué significan las siglas UIT?", options: ["Unidad de Impuesto Temporal", "Unidad Impositiva Tributaria", "Unión de Ingresos Tributarios", "Utilidad Imponible Total"], answer: 1 },
+            { q: "6. Las utilidades generadas por una empresa están gravadas con el Impuesto a la Renta de:", options: ["Segunda Categoría", "Tercera Categoría", "Quinta Categoría", "Cuarta Categoría"], answer: 1 },
+            { q: "7. Tributo administrado por las Municipalidades que grava el valor de los predios:", options: ["Impuesto de Alcabala", "Impuesto Vehicular", "Arbitrios", "Impuesto Predial"], answer: 3 },
+            { q: "8. ¿Cuál es el plazo de prescripción de la SUNAT si el contribuyente SÍ presentó su declaración jurada?", options: ["10 años", "4 años", "6 años", "5 años"], answer: 1 },
+            { q: "9. Principio Constitucional que prohíbe que los tributos absorban una parte sustancial de la propiedad:", options: ["Legalidad", "Igualdad", "No Confiscatoriedad", "Capacidad Contributiva"], answer: 2 },
+            { q: "10. Impuesto cuya finalidad es desincentivar el consumo de bienes con externalidades negativas (ej. alcohol):", options: ["IGV", "Impuesto Selectivo al Consumo (ISC)", "Impuesto a la Renta", "ITAN"], answer: 1 }
+        ];
+
+        const questionsL2 = [
+            { q: "1. ¿Qué órgano resuelve en última instancia administrativa las controversias tributarias?", options: ["SUNAT", "Corte Suprema", "Tribunal Fiscal", "Juzgado Especializado"], answer: 2 },
+            { q: "2. Recurso administrativo que se interpone en primera instancia ante la propia SUNAT:", options: ["Recurso de Queja", "Recurso de Apelación", "Recurso de Reclamación", "Demanda Contenciosa"], answer: 2 },
+            { q: "3. Recurso que se interpone contra la resolución de SUNAT que deniega una Reclamación:", options: ["Recurso de Apelación", "Recurso de Queja", "Revisión Judicial", "Amparo"], answer: 0 },
+            { q: "4. Función de la SUNAT que incluye la inspección, investigación y control del cumplimiento de obligaciones:", options: ["Recaudación", "Determinación", "Fiscalización", "Sanción"], answer: 2 },
+            { q: "5. Acto que exige la cancelación de la deuda tributaria sin necesidad de emitir previamente Resolución de Determinación:", options: ["Resolución de Multa", "Requerimiento", "Orden de Pago", "Esquela de Citación"], answer: 2 },
+            { q: "6. Plazo general para interponer Reclamación contra una Resolución de Determinación sin el pago previo de la deuda:", options: ["5 días hábiles", "10 días hábiles", "20 días hábiles", "30 días hábiles"], answer: 2 },
+            { q: "7. Acto mediante el cual SUNAT pone en conocimiento del deudor el resultado de su fiscalización:", options: ["Orden de Pago", "Resolución de Multa", "Resolución de Determinación", "Carta Inductiva"], answer: 2 },
+            { q: "8. Procedimiento compulsivo para obtener el cobro de la deuda exigible:", options: ["Fiscalización Definitiva", "Fiscalización Parcial", "Cobranza Coactiva", "Medida Cautelar Previa"], answer: 2 },
+            { q: "9. ¿Qué órgano es competente para resolver el Recurso de Queja contra actuaciones del Ejecutor Coactivo?", options: ["Poder Judicial", "Tribunal Fiscal", "Intendente Nacional", "Defensoría del Contribuyente"], answer: 1 },
+            { q: "10. En fiscalización, la solicitud de prórroga para cumplir un requerimiento (plazo general) debe presentarse con anticipación de:", options: ["No menos de 3 días hábiles", "No menos de 5 días hábiles", "El mismo día", "No se puede prorrogar"], answer: 0 }
+        ];
+
+        const questionsL3 = [
+            { q: "1. Infracción: No presentar la DJ (Art. 176 num. 1). ¿Cuál es la multa base para el Régimen General?", options: ["50% de la UIT", "1 UIT", "30% de la UIT", "Cierre temporal"], answer: 1 },
+            { q: "2. Si se subsana voluntariamente (antes de notificación) y se paga la multa del Art. 176 num. 1, la gradualidad es:", options: ["100% de rebaja", "90% de rebaja", "80% de rebaja", "60% de rebaja"], answer: 1 },
+            { q: "3. Principio exigido para que un gasto empresarial sea deducible (vinculado al mantenimiento de la fuente productora):", options: ["Devengo", "Fehaciencia", "Causalidad", "Equidad"], answer: 2 },
+            { q: "4. Según RTF vinculante, la compensación del saldo a favor del ITAN contra otras deudas procede:", options: ["De forma automática", "A pedido de parte", "No procede en ningún caso", "Solo mediante demanda"], answer: 1 },
+            { q: "5. Tipo de responsabilidad aplicable al gerente general que actúa con dolo para evadir impuestos de la empresa:", options: ["Responsabilidad Subsidiaria", "Responsabilidad Administrativa", "Responsabilidad Solidaria", "No tiene responsabilidad"], answer: 2 },
+            { q: "6. Según la Corte Suprema (Casación), ¿Las RTF de observancia obligatoria son vinculantes para la SUNAT?", options: ["No, solo para los contribuyentes", "Sí, son de obligatorio cumplimiento", "Son facultativas", "Solo vinculan si hay demanda"], answer: 1 },
+            { q: "7. La Elusión Tributaria es combatida por la Administración principalmente a través de la aplicación de:", options: ["La presunción de dolo", "Norma XVI del Título Preliminar", "Auditoría forense", "El Código Penal"], answer: 1 },
+            { q: "8. Para deducir desmedros de existencias (mercadería obsoleta), la Ley del Impuesto a la Renta exige:", options: ["Fotos de los productos", "Declaración Jurada Simple", "Destrucción ante Notario o Juez de Paz", "Informe contable interno"], answer: 2 },
+            { q: "9. La imputación temporal de los ingresos de una empresa (Tercera Categoría) se rige por el principio de:", options: ["Lo Percibido", "El Devengo", "Caja", "Causalidad temporal"], answer: 1 },
+            { q: "10. Una declaración rectificatoria que determina MAYOR obligación tributaria:", options: ["Surte efectos a los 45 días", "Requiere aprobación de SUNAT", "Surte efectos con su sola presentación", "No genera intereses"], answer: 2 }
+        ];
+
+        let currentActiveArray = []; let currentLevel = 1; let currentQuestionIndex = 0; let score = 0; let isWaiting = false;
+
+        const menuContainer = document.getElementById('quizMenuContainer');
+        const quizContainerElement = document.getElementById('quizContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const questionTextElement = document.getElementById('questionText');
+        const optionsContainerElement = document.getElementById('optionsContainer');
+        const scoreDisplayElement = document.getElementById('scoreDisplay');
+        const quizTitleLabel = document.getElementById('quizTitleLabel');
+
+        function showMenu() {
+            menuContainer.style.display = 'block';
+            quizContainerElement.style.display = 'none';
+            resultsContainer.style.display = 'none';
+        }
+
+        function startLevel(levelNum) {
+            currentLevel = levelNum;
+            if(levelNum === 1) { currentActiveArray = questionsL1; quizTitleLabel.innerHTML = '<i class="fas fa-book"></i> Examen 1: Novicio'; }
+            else if(levelNum === 2) { currentActiveArray = questionsL2; quizTitleLabel.innerHTML = '<i class="fas fa-file-signature"></i> Examen 2: Estudiante'; }
+            else if(levelNum === 3) { currentActiveArray = questionsL3; quizTitleLabel.innerHTML = '<i class="fas fa-balance-scale"></i> Examen 3: Profesional'; }
+
+            currentQuestionIndex = 0; score = 0; isWaiting = false;
+            
+            menuContainer.style.display = 'none';
+            resultsContainer.style.display = 'none';
+            quizContainerElement.style.display = 'block';
+            
+            updateScoreDisplay(); loadQuestion();
+        }
+
+        function loadQuestion() {
+            isWaiting = false;
+            const currentQ = currentActiveArray[currentQuestionIndex];
+            questionTextElement.innerText = currentQ.q;
+            optionsContainerElement.innerHTML = '';
+            currentQ.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option'; btn.innerText = option;
+                btn.onclick = () => selectOption(index, btn);
+                optionsContainerElement.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIndex, btnElement) {
+            if (isWaiting) return; isWaiting = true;
+            const currentQ = currentActiveArray[currentQuestionIndex];
+            const correctIndex = currentQ.answer;
+            const allButtons = optionsContainerElement.querySelectorAll('button');
+            allButtons.forEach(b => b.disabled = true);
+
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('correct'); score += 2; updateScoreDisplay();
+            } else {
+                btnElement.classList.add('incorrect'); allButtons[correctIndex].classList.add('correct');
+            }
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < currentActiveArray.length) loadQuestion();
+                else showResults();
+            }, 1500);
+        }
+
+        function updateScoreDisplay() { scoreDisplayElement.innerText = `Calificación: ${String(score).padStart(2, '0')}/20`; }
+
+        function showResults() {
+            quizContainerElement.style.display = 'none'; resultsContainer.style.display = 'block';
+            document.getElementById('finalScoreText').innerText = `${score}/20`;
+            const feedback = document.getElementById('feedbackMessage');
+            let feedbackHTML = "";
+            
+            if (score >= 14) {
+                if (currentLevel === 1) feedbackHTML = "¡Buen comienzo! Tienes bases sólidas en Derecho Tributario.";
+                else if (currentLevel === 2) feedbackHTML = "¡Excelente! Tu capacidad de análisis procesal es superior.";
+                else if (currentLevel === 3) feedbackHTML = `<div class="rank-expert"><i class="fas fa-medal" style="font-size: 30px; color: var(--gold-leaf);"></i><br>🏆 ¡FELICIDADES! Has demostrado un conocimiento experto y se te otorga el rango especial de:<strong>JURISTA ESPECIALIZADO</strong></div>`;
+            } else {
+                feedbackHTML = "Sugerimos repasar la normativa y volver a intentarlo.";
+            }
+            feedback.innerHTML = feedbackHTML;
+        }
+    </script>
+</body>
+</html>
